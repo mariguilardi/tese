@@ -1,6 +1,6 @@
 #! /usr/bin/bash
-export HDD="/media/mariana/HDD Externo/Mari"
-export FOLDER="$HDD/assemblies"
+export HDD="/media/mariana/Seagate"
+export FOLDER="$HDD/download_sra"
 export CODE="$FOLDER/codes.txt"
 export 
 
@@ -18,7 +18,7 @@ export
     while IFS="" read -r p || [ -n "$p" ]
     do
         fastq-dl --accession "$p" --provider sra --group-by-experiment --outdir "$FOLDER"  
-        mv fastq-run-info.tsv "$p".tsv
+    mv "$FOLDER/fastq-run-info.tsv" "$FOLDER/$p.tsv"
     done  < "$CODE"
 
     echo "Download terminado"
